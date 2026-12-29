@@ -2,7 +2,7 @@ name: Sync signed public downloads
 on:
   push:
     branches: [main]
-    paths: ['sync.py', 'public-release-key.json', 'automatic-release-key.json', '.github/workflows/sync.yml', 'test_sync.py']
+    paths: ['sync.py', 'public-release-key.json', 'automatic-release-key.json', '.github/workflows/sync.yml', 'test_sync.py', 'sync-request.json']
   schedule:
     - cron: '17,47 * * * *'
   workflow_dispatch:
