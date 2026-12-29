@@ -1,0 +1,25 @@
+name: Sync signed public downloads
+on:
+  push:
+    branches: [main]
+    paths: ['sync.py', 'public-release-key.json', 'automatic-release-key.json', '.github/workflows/sync.yml', 'test_sync.py']
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: signed-public-mirror
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_sync
+      - run: python3 sync.py
+        env:
+          GH_TOKEN: ${{ github.token }}
