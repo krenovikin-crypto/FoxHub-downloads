@@ -1,5 +1,5 @@
 {
-  "sequence": 23,
-  "payload_sha256": "7649caa287498c1438a169da26b26f8753151dc4a4e633b1fc6cf84d20d9436b",
+  "sequence": 24,
+  "payload_sha256": "537755eeb8bb4ca279c79c4bf231575ad4abf7163389d8f4d10f8198e8812b38",
   "purpose": "Trigger sync of already published signed public catalog; sync.py validates the actual origin independently."
 }
